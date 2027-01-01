@@ -2,6 +2,7 @@
 , stdenv
 , fetchurl
 , p7zip
+, cpio
 ,
 }:
 stdenv.mkDerivation rec {
@@ -10,12 +11,12 @@ stdenv.mkDerivation rec {
 
   pro = fetchurl {
     url = "https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg";
-    sha256 = "sha256-YxGk8IQ6TS5hagsFx3US0x0uqVBFnPUmzbW5CZageU8=";
+    sha256 = "sha256-W5FliCV8KIw7PISpE96NUmipbppqCYofjZFgQodGBcY=";
   };
 
   compact = fetchurl {
     url = "https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg";
-    sha256 = "sha256-/lF6UYS+KQ5m/om4tLbqGFSPztGuFTlJmnEmXjMXJJ8=";
+    sha256 = "sha256-R2AE8EJpRIDKRlar5JNrJ1mOPVhCYViiCWGSeiIRutI=";
   };
 
   mono = fetchurl {
@@ -28,44 +29,29 @@ stdenv.mkDerivation rec {
     sha256 = "sha256-HC7ttFJswPMm+Lfql49aQzdWR2osjFYHJTdgjtuI+PQ=";
   };
 
-  nativeBuildInputs = [ p7zip ];
+  nativeBuildInputs = [ p7zip cpio ];
 
   sourceRoot = ".";
 
   dontUnpack = true;
 
   installPhase = ''
-    7z x ${pro}
-    cd SFProFonts
-    7z x 'SF Pro Fonts.pkg'
-    7z x 'Payload~'
     mkdir -p $out/fontfiles
-    mv Library/Fonts/* $out/fontfiles
-    cd ..
-
-    7z x ${mono}
-    cd SFMonoFonts
-    7z x 'SF Mono Fonts.pkg'
-    7z x 'Payload~'
-    mv Library/Fonts/* $out/fontfiles
-    cd ..
-
-    7z x ${compact}
-    cd SFCompactFonts
-    7z x 'SF Compact Fonts.pkg'
-    7z x 'Payload~'
-    mv Library/Fonts/* $out/fontfiles
-    cd ..
-
-    7z x ${ny}
-    cd NYFonts
-    7z x 'NY Fonts.pkg'
-    7z x 'Payload~'
-    mv Library/Fonts/* $out/fontfiles
+    for dmg in ${pro} ${mono} ${compact} ${ny}; do
+      work=$(mktemp -d)
+      ( cd $work
+        7z x $dmg >/dev/null
+        find . -name '*.pkg' -exec 7z x {} >/dev/null \;
+        payload=$(find . -name 'Payload~' | head -n1)
+        cpio -idm --quiet < "$payload" || 7z x "$payload" >/dev/null
+        cp Library/Fonts/* $out/fontfiles/ 2>/dev/null || find . -path '*Library/Fonts/*' -type f -exec cp {} $out/fontfiles/ \;
+      )
+      rm -rf $work
+    done
 
     mkdir -p $out/usr/share/fonts/OTF $out/usr/share/fonts/TTF
-    mv $out/fontfiles/*.otf $out/usr/share/fonts/OTF
-    mv $out/fontfiles/*.ttf $out/usr/share/fonts/TTF
+    mv $out/fontfiles/*.otf $out/usr/share/fonts/OTF 2>/dev/null || true
+    mv $out/fontfiles/*.ttf $out/usr/share/fonts/TTF 2>/dev/null || true
     rm -rf $out/fontfiles
   '';
 

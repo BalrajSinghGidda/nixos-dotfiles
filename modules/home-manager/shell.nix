@@ -1,6 +1,7 @@
-{ pkgs, ... }: {
+{pkgs, ...}: {
   programs.nushell = {
     enable = true;
+    loadSessionVariables = true;
     # Custom shell aliases
     shellAliases = {
       # NixOS management
@@ -8,7 +9,6 @@
       rebuild-nix = "nh os switch ~/nixos-dotfiles/#nixos-btw";
       rebuild-mac = "nh os switch ~/nixos-dotfiles/#mac-btw";
       sysclean = "sudo nh clean all";
-      install-antigravity-cli = "curl -fsSL https://antigravity.google/cli/install.sh | bash";
       sysclean-verbose = "sudo nh clean all -v";
       nc = "nvim ~/nixos-dotfiles/";
 

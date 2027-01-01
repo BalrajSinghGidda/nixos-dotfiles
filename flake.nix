@@ -22,9 +22,15 @@
     nix-alien.url = "github:thiagokokada/nix-alien";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
-    # DankMaterialShell: Comprehensive desktop shell and greeter
+    # DankMaterialShell: Comprehensive desktop shell
     dms = {
       url = "github:AvengeMedia/DankMaterialShell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # DMS greeter moved out of DankMaterialShell into dux-greeter
+    dank-greeter = {
+      url = "github:duxlabs-dev/dux-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -35,6 +41,7 @@
     , nvf
     , home-manager
     , dms
+    , dank-greeter
     , nix-alien
     , nixos-hardware
     , danksearch
@@ -45,7 +52,7 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/nixos-btw/default.nix
-          dms.nixosModules.greeter # Enable DMS login system
+          dank-greeter.nixosModules.default # Enable DMS login system
 
           nvf.nixosModules.default
 
@@ -75,7 +82,7 @@
         modules = [
           ./hosts/mac-btw/default.nix
           nixos-hardware.nixosModules.apple-macbook-pro-14-1
-          dms.nixosModules.greeter # Enable DMS login system
+          dank-greeter.nixosModules.default # Enable DMS login system
 
           nvf.nixosModules.default
 

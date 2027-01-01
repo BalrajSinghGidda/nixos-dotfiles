@@ -16,8 +16,13 @@ layout {
 }
 
 window-rule {
-    geometry-corner-radius 12
+    geometry-corner-radius 16
     clip-to-geometry true
     tiled-state true
     draw-border-with-background false
+}
+
+layer-rule {
+    match namespace="^dms:notification-popup$"
+    block-out-from "screencast" kind="hide"
 }

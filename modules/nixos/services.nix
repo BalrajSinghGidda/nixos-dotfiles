@@ -6,7 +6,7 @@
   programs.niri.enable = true;
 
   # Enable DMS Greeter (Login System)
-  programs.dank-material-shell.greeter = {
+  programs.dms-greeter = {
     enable = true;
     compositor.name = "niri";
     configHome = "/home/balraj";

@@ -5,5 +5,6 @@
     ./services.nix
     ./packages.nix
     ./nvf.nix
+    ./maya.nix
   ];
 }

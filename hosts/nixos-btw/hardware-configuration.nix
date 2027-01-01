@@ -14,18 +14,18 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/d90103bb-0b5e-413b-9cfe-ca4ffda788f2";
+    { device = "/dev/disk/by-uuid/9ce57a11-989c-4409-964a-99ab9d68f72c";
       fsType = "ext4";
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/AC4D-D316";
+    { device = "/dev/disk/by-uuid/EEFC-61B0";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
   swapDevices =
-    [ { device = "/dev/disk/by-uuid/5bf0ec8c-d13e-4746-a445-14a8a2956da4"; }
+    [ { device = "/dev/disk/by-uuid/b68df487-6bdb-4bcf-be01-87a66a2e190d"; }
     ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

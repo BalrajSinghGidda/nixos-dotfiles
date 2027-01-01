@@ -1,8 +1,6 @@
-{ pkgs, ... }:
-let
-  apple-fonts = pkgs.callPackage ./apple-fonts.nix { };
-in
-{
+{pkgs, ...}: let
+  apple-fonts = pkgs.callPackage ./apple-fonts.nix {};
+in {
   environment.systemPackages = with pkgs; [
     # --- Core Utilities ---
     git
@@ -17,7 +15,7 @@ in
     nh
     nix-output-monitor
     nvd
-    gemini-cli
+    antigravity-cli
     github-copilot-cli
     gh
 
@@ -34,7 +32,7 @@ in
     appimage-run
 
     # --- GUI Applications ---
-    vivaldi
+    google-chrome
     vscodium
     vlc
     libreoffice

@@ -27,6 +27,14 @@
     # (i915 display power management + deep idle states.)
     # Do NOT move these into the generic parent: they hurt other
     # machines (e.g. the Acer, which uses xe and wants deep C-states).
+    # Per-machine DMS/Niri display generation: Dell panel, not the
+    # shared/generic output file.
+    home-manager.users.balraj = { config, lib, ... }: {
+      xdg.configFile."niri/dms/outputs.kdl".source = lib.mkForce
+        (config.lib.file.mkOutOfStoreSymlink
+          "${config.home.homeDirectory}/nixos-dotfiles/config/niri/dms/outputs.dell.kdl");
+    };
+
     boot.kernelParams = [
       "i915.enable_dc=0"
       "i915.enable_psr=0"

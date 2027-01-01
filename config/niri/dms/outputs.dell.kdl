@@ -1,0 +1,9 @@
+// Dell Latitude 7490 internal display (ryoku).
+// Selected per-machine by the dell specialisation; see
+// hosts/nixos-btw/default.nix. DMS may regenerate outputs.kdl
+// locally, but the tracked per-machine file is this one.
+output "eDP-1" {
+    mode "1920x1080@60.000"
+    scale 1.2
+    position x=0 y=0
+}

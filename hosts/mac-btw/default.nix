@@ -48,6 +48,13 @@ in
 
   networking.hostName = "mac-btw";
 
+  # Per-machine DMS/Niri display generation: MacBook panel.
+  home-manager.users.balraj = { config, lib, ... }: {
+    xdg.configFile."niri/dms/outputs.kdl".source = lib.mkForce
+      (config.lib.file.mkOutOfStoreSymlink
+        "${config.home.homeDirectory}/nixos-dotfiles/config/niri/dms/outputs.mac.kdl");
+  };
+
   boot.kernelParams = [ "mem_sleep_default=s2idle" ];
 
   # Work around slow/unstable resume on some MBP14,1 NVMe controllers.

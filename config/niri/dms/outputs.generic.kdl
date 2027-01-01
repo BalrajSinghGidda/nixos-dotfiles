@@ -1,0 +1,3 @@
+// Generic base: no pinned output. Niri/DMS auto-detects the display;
+// per-machine files (outputs.dell.kdl, ...) are selected by the
+// matching specialisation in hosts/nixos-btw/default.nix.

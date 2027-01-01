@@ -28,6 +28,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    ryofiles = {
+      url = "github:clem612/ryofiles";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    corner-table = {
+      url = "github:BalrajSinghGidda/corner-table";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # DMS greeter moved out of DankMaterialShell into dux-greeter
     dank-greeter = {
       url = "github:duxlabs-dev/dux-greeter";

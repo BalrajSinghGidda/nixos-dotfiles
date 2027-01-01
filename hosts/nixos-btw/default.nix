@@ -1,4 +1,4 @@
-{ inputs, lib, ... }:
+{ inputs, lib, pkgs, ... }:
 {
   # Generic "nixos-btw" base: no machine-specific tweaks in here.
   # Anything that only one laptop needs belongs in a specialisation
@@ -13,6 +13,15 @@
   ];
 
   networking.hostName = "nixos-btw";
+
+  # Dell specialisation is the default boot entry on this disk.
+  # systemd-boot has no default-entry option, so pin loader.conf
+  # after every bootloader install; the pattern matches the newest
+  # generation's dell specialisation entry.
+  boot.loader.systemd-boot.extraInstallCommands = ''
+    ${pkgs.gnused}/bin/sed -i '/^default /d' /boot/loader/loader.conf
+    echo 'default nixos-generation-*-specialisation-dell.conf' >> /boot/loader/loader.conf
+  '';
 
   # Dell Latitude 7490 (ryoku). Boot this specialisation on the Dell;
   # the parent entry stays clean for any other machine.

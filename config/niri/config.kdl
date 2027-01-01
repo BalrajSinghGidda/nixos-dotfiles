@@ -1,5 +1,8 @@
 // Niri configuration for this dotfiles setup.
 
+// No client-side decorations: niri draws borders, apps skip titlebars.
+prefer-no-csd
+
 input {
     focus-follows-mouse
     disable-power-key-handling

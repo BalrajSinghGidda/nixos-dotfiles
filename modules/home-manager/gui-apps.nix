@@ -23,6 +23,8 @@
     nil
     nixpkgs-fmt
     caligula
+    inputs.corner-table.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.ryofiles.packages.${pkgs.stdenv.hostPlatform.system}.ryofiles
   ];
 
   programs.dsearch = {

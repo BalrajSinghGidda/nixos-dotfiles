@@ -1,6 +1,6 @@
 binds {
     Mod+B hotkey-overlay-title="Default Web Browser: Open" { spawn "dms" "ipc" "call" "defaultApp" "browser"; }
-    Mod+D { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    Mod+D { maximize-column; }
     Mod+space { spawn "dms" "ipc" "call" "spotlight-bar" "toggle"; }
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
@@ -26,12 +26,12 @@ binds {
     Mod+Shift+Left { move-column-left; }
     Mod+Shift+Right { move-column-right; }
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
-    Mod+T { maximize-column; }
+    Mod+T { spawn "corner-table"; }
     Mod+Tab { switch-preset-column-width; }
     Mod+Up { focus-window-up; }
     Mod+V { toggle-window-floating; }
     Mod+Shift+Q { quit; }
-    Mod+E { spawn "dolphin"; }
+    Mod+E { spawn "ryofiles"; }
     Mod+Return { spawn "kitty"; }
     Mod+S { spawn-sh "DIR=\"$HOME/Pictures/Screenshots\"; mkdir -p \"$DIR\"; FILE=\"$DIR/$(date +%Y-%m-%d_%H-%M-%S).png\"; grim -g \"$(slurp)\" \"$FILE\" && cat \"$FILE\" | wl-copy && notify-send \"Screenshot saved\" \"$FILE\""; }
     Print { spawn-sh "DIR=\"$HOME/Pictures/Screenshots\"; mkdir -p \"$DIR\"; FILE=\"$DIR/$(date +%Y-%m-%d_%H-%M-%S).png\"; grim \"$FILE\" && cat \"$FILE\" | wl-copy && notify-send \"Screenshot saved\" \"$FILE\""; }

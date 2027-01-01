@@ -22,7 +22,6 @@ in {
     # --- Desktop Environment & Window Manager ---
     niri
     xdg-desktop-portal-wlr
-    dunst
     pamixer
     alsa-utils
 
@@ -36,7 +35,6 @@ in {
     vscodium
     vlc
     libreoffice
-    kdePackages.dolphin
     kitty
 
     # --- Themes & Appearance ---

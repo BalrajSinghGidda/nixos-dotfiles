@@ -1,10 +1,38 @@
+{ inputs, lib, ... }:
 {
+  # Generic "nixos-btw" base: no machine-specific tweaks in here.
+  # Anything that only one laptop needs belongs in a specialisation
+  # below, so this same config (and disk) can move between machines
+  # and pick the right entry at boot.
   imports = [
+    # Disk/boot layout for the portable install. Regenerate with
+    # nixos-generate-config at install time if the disk changes;
+    # the UUIDs here are from the previous install.
     ./hardware-configuration.nix
     ../../modules/nixos
   ];
 
   networking.hostName = "nixos-btw";
+
+  # Dell Latitude 7490 (ryoku). Boot this specialisation on the Dell;
+  # the parent entry stays clean for any other machine.
+  specialisation.dell.configuration = {
+    imports = [
+      inputs.nixos-hardware.nixosModules.dell-latitude-7490
+    ];
+
+    networking.hostName = lib.mkForce "ryoku";
+
+    # Mandatory on this Dell: it crashes without all three.
+    # (i915 display power management + deep idle states.)
+    # Do NOT move these into the generic parent: they hurt other
+    # machines (e.g. the Acer, which uses xe and wants deep C-states).
+    boot.kernelParams = [
+      "i915.enable_dc=0"
+      "i915.enable_psr=0"
+      "intel_idle.max_cstate=1"
+    ];
+  };
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

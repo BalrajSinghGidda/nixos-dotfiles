@@ -23,10 +23,11 @@
 
     networking.hostName = lib.mkForce "ryoku";
 
-    # Mandatory on this Dell: it crashes without all three.
-    # (i915 display power management + deep idle states.)
+    # Mandatory on this Dell: the system will not function without
+    # these two i915 display-power params, period. (intel_idle
+    # max_cstate was dropped: skipped with no instability.)
     # Do NOT move these into the generic parent: they hurt other
-    # machines (e.g. the Acer, which uses xe and wants deep C-states).
+    # machines (e.g. the Acer, which uses xe).
     # Per-machine DMS/Niri display generation: Dell panel, not the
     # shared/generic output file.
     home-manager.users.balraj = { config, lib, ... }: {
@@ -38,7 +39,6 @@
     boot.kernelParams = [
       "i915.enable_dc=0"
       "i915.enable_psr=0"
-      "intel_idle.max_cstate=1"
     ];
   };
 
